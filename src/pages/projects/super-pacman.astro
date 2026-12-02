@@ -1,0 +1,79 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import Architecture from "../../components/Architecture.astro";
+const nodes = [
+  {
+    name: "Controller and menu",
+    detail: "Game transitions, level selection, timing, and user input.",
+  },
+  {
+    name: "Board and object ownership",
+    detail:
+      "Collections of unique pointers manage object lifecycles and board interactions.",
+  },
+  {
+    name: "Polymorphic game objects and states",
+    detail:
+      "Pacman and enemy states determine movement and behavior. Double dispatch resolves collisions.",
+  },
+  {
+    name: "SFML + CMake",
+    detail: "Graphics, audio, real-time interaction, and build configuration.",
+  },
+];
+---
+
+<CaseStudy
+  slug="super-pacman"
+  description="Super Pacman: an academic C++ and SFML game demonstrating object-oriented design, state patterns, unique-pointer ownership, and double-dispatch collisions."
+>
+  <h2>A practical exercise in object-oriented design</h2>
+  <p>
+    Super Pacman is a multi-level real-time game built in C++ with SFML. It is
+    an earlier academic project that shows how I approached object lifecycles,
+    behavior changes, and interactions between different kinds of objects.
+  </p>
+  <p>
+    <a
+      class="button secondary"
+      href="https://github.com/user-attachments/assets/1917c1f4-1779-4b25-a22f-6face5e39c55"
+    >
+      Watch the public gameplay demo
+    </a>
+  </p>
+  <h2>Core mechanics</h2>
+  <ul class="bullets">
+    <li>Timed levels configured through a playlist.</li>
+    <li>Collectibles, doors, keys, and special player modes.</li>
+    <li>Real-time movement, enemy behavior, and state-dependent collisions.</li>
+  </ul>
+  <h2>Design and architecture</h2>
+  <Architecture
+    nodes={nodes}
+    caption="Conceptual component view based on the public source and README."
+  />
+  <h3>Behavior changes through states</h3>
+  <p>
+    Character state objects capture normal, super, and other behavior changes.
+    Polymorphism keeps object-specific logic behind shared interfaces rather
+    than centralizing every interaction in the controller.
+  </p>
+  <h3>Double dispatch for collisions</h3>
+  <p>
+    Collision handling depends on both objects involved. Double dispatch routes
+    those combinations to the appropriate response, while unique-pointer
+    ownership makes board object lifetimes explicit.
+  </p>
+  <h2>Scope and attribution</h2>
+  <p>
+    The public repository credits Afek Sulimani. The repository contains the
+    source and project history. SFML is an external library. The original build
+    configuration points to a Windows SFML installation, so cross-platform
+    readiness has not been established.
+  </p>
+  <p>
+    Gameplay media is linked to its existing public location. No third-party
+    game sprites, music, or private coursework documents are redistributed as
+    standalone portfolio assets.
+  </p>
+</CaseStudy>

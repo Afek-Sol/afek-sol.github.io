@@ -1,0 +1,7 @@
+flowchart TD
+    Browser[React + TypeScript browser UI] -->|Typed HTTP JSON| API[Java / Spring Boot REST API]
+    API -->|JDBC queries| DB[(PostgreSQL canonical catalog and read models)]
+    Sources[Permitted vehicle source inputs] --> Python[Python ingestion and validation]
+    Python -->|Validated normalized observations| DB
+    Research[Python offline model research] --> Artifacts[Versioned research model artifacts]
+    Artifacts -->|Loaded by valuation engine| API

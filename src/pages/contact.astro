@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import { profile } from "../data/profile";
+---
+
+<Base
+  title="Contact"
+  description="Contact Afek Sulimani about Software Engineer, Full Stack, Backend, and Frontend opportunities through email, LinkedIn, or GitHub."
+>
+  <header class="page-heading">
+    <h1>Let’s talk.</h1>
+    <p>
+      For relevant software engineering opportunities, get in touch by email or
+      LinkedIn.
+    </p>
+  </header>
+  <section class="contact-content">
+    <h2>Email</h2>
+    <a class="email-address" href={`mailto:${profile.email}`}>
+      {profile.email}
+    </a>
+    <div class="actions">
+      <a class="button" href={`mailto:${profile.email}`}>
+        Open Email Client
+      </a>
+      <button
+        class="button secondary"
+        id="copy-email"
+        data-email={profile.email}
+      >
+        Copy Email
+      </button>
+    </div>
+    <p id="copy-status" role="status" aria-live="polite"></p>
+    <div class="contact-links">
+      <a href={profile.linkedin}>
+        <strong>LinkedIn</strong>
+        <span>Professional profile</span>
+      </a>
+      <a href={profile.github}>
+        <strong>GitHub</strong>
+        <span>Public projects and source code</span>
+      </a>
+    </div>
+  </section>
+  <script>
+    document
+      .querySelector<HTMLButtonElement>("#copy-email")
+      ?.addEventListener("click", async (e) => {
+        const button = e.currentTarget as HTMLButtonElement;
+        const status = document.querySelector("#copy-status");
+        try {
+          await navigator.clipboard.writeText(button.dataset.email || "");
+          if (status) status.textContent = "Email copied to clipboard.";
+        } catch {
+          if (status)
+            status.textContent =
+              "Copy is unavailable. Select the email address above to copy it.";
+        }
+      });
+  </script>
+</Base>

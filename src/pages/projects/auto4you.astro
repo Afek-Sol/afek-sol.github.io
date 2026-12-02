@@ -1,0 +1,215 @@
+---
+import AutoArchitecture from "../../components/AutoArchitecture.astro";
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import Architecture from "../../components/Architecture.astro";
+import IllustrativeDemo from "../../components/IllustrativeDemo.astro";
+const nodes = [
+  {
+    name: "React + TypeScript interface",
+    detail:
+      "Catalog drill-down, recommendations, vehicle details, valuation, and depreciation views.",
+  },
+  {
+    name: "Java / Spring Boot REST API",
+    detail:
+      "Validated requests flow into catalog, recommendation, valuation, and forecasting services. JDBC repositories query PostgreSQL.",
+  },
+  {
+    name: "PostgreSQL data model",
+    detail:
+      "Manufacturers, model families, configurations, years, trims, observations, and source lineage. Read models support discovery and ranking.",
+  },
+  {
+    name: "Python ingestion and model workflows",
+    detail:
+      "Source adapters validate and stage permitted inputs. Offline research produces versioned model artifacts consumed by the Java runtime.",
+  },
+];
+---
+
+<CaseStudy
+  slug="auto4you"
+  description="Auto4You case study: a React, TypeScript, Spring Boot, PostgreSQL, and Python vehicle research application for the Israeli market, in active development."
+>
+  <figure slot="media">
+    <video
+      controls
+      preload="none"
+      poster="/media/auto4you-home.webp"
+      aria-label="Auto4You real application walkthrough"
+    >
+      <source src="/media/auto4you-demo.mp4" type="video/mp4" />
+      <source src="/media/auto4you-demo.webm" type="video/webm" />
+      <track
+        kind="captions"
+        src="/media/auto4you-en.vtt"
+        srclang="en"
+        label="English"
+        default
+      />
+      Your browser does not support video.{" "}
+      <a href="/media/auto4you-demo.mp4">Download the walkthrough</a>.
+    </video>
+    <figcaption>
+      Real local application footage · development preview · English captions ·
+      no audio.
+    </figcaption>
+  </figure>
+  <h2>Less fragmented information. Better-informed decisions.</h2>
+  <p>
+    Buying a vehicle means comparing specifications, prices, and future
+    ownership costs across multiple sources. Auto4You brings those pieces into a
+    structured research experience for the Israeli market, helping people
+    understand their options and the uncertainty behind the numbers.
+  </p>
+  <p>
+    I’m developing the product across the stack: the React interface, Java API,
+    relational data model, data preparation, and research valuation workflows.
+  </p>
+  <h2>What is implemented</h2>
+  <ul class="bullets">
+    <li>
+      <strong>Vehicle discovery:</strong> manufacturer, model, year, and trim
+      selection, with detailed vehicle specifications and a local shortlist.
+    </li>
+    <li>
+      <strong>Recommendations:</strong> budget and vehicle filters with
+      preference-based ranking, pagination, and explicit handling of missing
+      fields.
+    </li>
+    <li>
+      <strong>Valuation:</strong> base-price evidence and an optional weighted
+      valuation flow with mileage and ownership inputs. Research estimates are
+      distinguished from observations.
+    </li>
+    <li>
+      <strong>Depreciation:</strong> research forecast services and monthly
+      scenario calculations, with uncertainty and data-availability rules.
+    </li>
+    <li>
+      <strong>Vehicle lookup:</strong> Ministry of Transport dataset integration
+      with a local 24-hour cache. Registration-number lookup is omitted from the
+      public recording to avoid exposing vehicle records.
+    </li>
+    <li>
+      <strong>Data workflows:</strong> ingestion, normalization, enrichment,
+      source identity mapping, and validation before publication.
+    </li>
+  </ul>
+  <div class="notice">
+    <p>
+      <strong>Development preview.</strong> This is an ongoing local product,
+      not a publicly deployed production service. Price and depreciation models
+      are research candidates. Coverage is incomplete; an estimate is not an
+      official price guide, a guaranteed resale value, or financial advice.
+    </p>
+  </div>
+  <h2>Architecture and data flow</h2>
+  <AutoArchitecture />
+  <Architecture
+    nodes={nodes}
+    caption="Conceptual flow reconstructed from the current implementation. Python ingestion feeds PostgreSQL; offline research artifacts feed the Java valuation engine. The frontend communicates with the API, not directly with the database."
+  />
+  <h3>Keeping identity and evidence separate</h3>
+  <p>
+    A vehicle’s technical configuration and its pricing identity do not always
+    match at the same granularity. The data model retains source lineage and
+    distinct observations, so a broad model-year price is not silently treated
+    as an exact trim price. Unknown values stay unknown rather than becoming
+    invented reliability or specification scores.
+  </p>
+  <h3>A stable boundary between UI and services</h3>
+  <p>
+    The frontend centralizes typed HTTP requests and semantic endpoint
+    functions. The API separates controllers, domain services, and JDBC
+    repositories. Validation and structured errors make incomplete data and
+    unavailable calculations visible to the interface.
+  </p>
+  <h3>Ingestion that can fail safely</h3>
+  <p>
+    The Python collector uses source adapters, schema checks, staged
+    publication, content hashes, and explicit blocked or deferred states. It
+    keeps research data outside the application repository. Automated collection
+    remains dependent on permitted access to each source.
+  </p>
+  <h2>Technology choices</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Technology</th>
+          <th>Role and rationale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>React + TypeScript</td>
+          <td>
+            Typed interactive views and API contracts. Separating stateful
+            selection from transport is an architectural interpretation of the
+            code structure.
+          </td>
+        </tr>
+        <tr>
+          <td>Java + Spring Boot</td>
+          <td>
+            Current primary REST runtime, validation, JDBC access, and valuation
+            services. The Python API remains available for experiments and
+            regression comparison.
+          </td>
+        </tr>
+        <tr>
+          <td>PostgreSQL + SQL</td>
+          <td>
+            Canonical vehicle identities, constraints, observation lineage, and
+            queryable recommendation read models.
+          </td>
+        </tr>
+        <tr>
+          <td>Python</td>
+          <td>
+            Offline collection, normalization, analysis, and research-model
+            training; no orchestration platform is required for the collector’s
+            single-command workflow.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Testing and operational boundaries</h2>
+  <p>
+    The repository contains Java service and parity tests, Python ingestion and
+    validation tests, React component tests, and Playwright browser tests. Local
+    development uses a PostgreSQL container, a Spring Boot process, and Vite. A
+    Jenkinsfile exists; a public production deployment has not been verified.
+  </p>
+  <p>
+    The portfolio is independently hosted and never contacts the Auto4You API.
+    No private source code, model artifacts, raw exports, or credentials are
+    included.
+  </p>
+  <h2>What remains experimental</h2>
+  <p>
+    Independent validation is not broad enough to establish production accuracy.
+    Historical source curves can be sparse, identity matching can be ambiguous,
+    and price coverage varies by vehicle. Monthly valuation and intelligence
+    work is evolving. Reliability and maintenance-cost data are not established
+    sources, and an unverified future capability is not presented as complete.
+  </p>
+  <IllustrativeDemo />
+  <h2>Product preview</h2>
+  <figure>
+    <img
+      src="/media/auto4you-details.webp"
+      alt="Actual Auto4You vehicle details page showing structured specifications"
+      width="1440"
+      height="900"
+      loading="lazy"
+    />
+    <figcaption>
+      Actual vehicle details view from the local development application.
+      Displayed values remain subject to source coverage and research
+      limitations.
+    </figcaption>
+  </figure>
+</CaseStudy>

@@ -1,0 +1,69 @@
+---
+import Base from "./Base.astro";
+import { projects } from "../data/projects";
+interface Props {
+  slug: string;
+  description: string;
+}
+const { slug, description } = Astro.props;
+const project = projects.find((p) => p.slug === slug)!;
+---
+
+<Base title={project.name} description={description}>
+  <header class="page-heading case-heading">
+    <a href="/projects/" class="back-link">
+      All projects
+    </a>
+    <h1>{project.name}</h1>
+    <p>{project.summary}</p>
+    <p class="status">{project.status}</p>
+    <ul class="stack" aria-label="Technology stack">
+      {project.stack.map((t) => (
+        <li>{t}</li>
+      ))}
+    </ul>
+    {project.repo && (
+      <a class="button secondary" href={project.repo}>
+        View GitHub repository
+      </a>
+    )}
+  </header>
+  <slot name="media">
+    <img
+      class="case-cover"
+      src={project.image}
+      alt={project.alt}
+      width="1440"
+      height="900"
+    />
+  </slot>
+  <div class="case-grid">
+    <article class="case-body">
+      <slot />
+    </article>
+    <aside class="case-aside">
+      <h2>Project context</h2>
+      <p>
+        {slug === "auto4you"
+          ? "Independent personal project. Repository remains private. The portfolio contains only reviewed presentation assets and original demo code."
+          : slug === "super-pacman"
+            ? "Academic project by Afek Sulimani, as credited in the public repository."
+            : "Personal software project. Implementation details were checked against the current public repository."}
+      </p>
+      <h2>Explore</h2>
+      {projects
+        .filter((p) => p.slug !== slug)
+        .map((p) => (
+          <p>
+            <a href={`/projects/${p.slug}/`}>{p.name}</a>
+          </p>
+        ))}
+      <p>
+        <a href="/experience/">Professional experience</a>
+      </p>
+      <p>
+        <a href="/contact/">Get in touch</a>
+      </p>
+    </aside>
+  </div>
+</Base>

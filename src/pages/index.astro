@@ -1,0 +1,93 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import { projects } from "../data/projects";
+import { profile } from "../data/profile";
+---
+
+<Base
+  title="Software Engineer"
+  description="Afek Sulimani builds full-stack applications, backend services, and TypeScript infrastructure. Explore professional experience and real software projects."
+>
+  <section class="hero">
+    <div>
+      <h1>Afek Sulimani</h1>
+      <p class="title">Software Engineer</p>
+      <p class="intro">
+        I build full-stack applications, dependable backend services, and
+        automation that makes software easier to ship.
+      </p>
+      <div class="actions">
+        <a class="button" href="/projects/">
+          View Projects
+        </a>
+        <a
+          class="button secondary"
+          href="/resume/afek-sulimani-en.pdf"
+          download
+        >
+          Download Resume
+        </a>
+      </div>
+      <div class="social">
+        <a href={profile.github}>GitHub</a>
+        <a href={profile.linkedin}>LinkedIn</a>
+        <a href={`mailto:${profile.email}`}>Email</a>
+      </div>
+    </div>
+    <div class="capabilities">
+      <div>
+        <h2>Full-stack development</h2>
+        <p>
+          React interfaces connected to APIs, authentication, and persistent
+          data.
+        </p>
+      </div>
+      <div>
+        <h2>Backend & data</h2>
+        <p>
+          Java and ASP.NET Core services, SQL, and data ingestion workflows.
+        </p>
+      </div>
+      <div>
+        <h2>Test automation</h2>
+        <p>
+          TypeScript infrastructure, Playwright, and AI-assisted delivery
+          workflows.
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="proof" aria-label="Background">
+    <a href="/experience/">
+      <strong>Taboola</strong>
+      <span>Software engineering experience</span>
+    </a>
+    <a href="/projects/">
+      <strong>Full-stack projects</strong>
+      <span>From data to working applications</span>
+    </a>
+    <a href="/about/">
+      <strong>Computer Science</strong>
+      <span>B.Sc. · GPA 90/100</span>
+    </a>
+  </section>
+  <section class="selected">
+    <div class="section-heading">
+      <h2>Selected work</h2>
+      <a href="/projects/">All projects</a>
+    </div>
+    <ProjectRow project={projects[0]} featured />
+    {projects.slice(1).map((p) => (
+      <div class="compact-project">
+        <h3>
+          <a href={`/projects/${p.slug}/`}>{p.name}</a>
+        </h3>
+        <p>{p.summary}</p>
+        <a href={`/projects/${p.slug}/`} aria-label={`View project: ${p.name}`}>
+          View project
+        </a>
+      </div>
+    ))}
+  </section>
+</Base>

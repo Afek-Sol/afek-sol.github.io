@@ -1,0 +1,19 @@
+---
+interface Props {
+  nodes: { name: string; detail: string }[];
+  caption: string;
+}
+const { nodes, caption } = Astro.props;
+---
+
+<figure class="diagram">
+  <ol class="flow" aria-label="Architecture data flow">
+    {nodes.map((n) => (
+      <li>
+        <strong>{n.name}</strong>
+        <span>{n.detail}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption>{caption}</figcaption>
+</figure>

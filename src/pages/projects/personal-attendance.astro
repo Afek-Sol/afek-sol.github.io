@@ -1,0 +1,123 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import Architecture from "../../components/Architecture.astro";
+const nodes = [
+  {
+    name: "React + TypeScript",
+    detail:
+      "Sign-in, attendance punches, corrections, company settings, employee views, and monthly reports.",
+  },
+  {
+    name: "ASP.NET Core API + application services",
+    detail:
+      "Company-scoped sessions, authorization, request validation, and attendance workflows.",
+  },
+  {
+    name: "EF Core + Microsoft SQL Server",
+    detail:
+      "Company membership, employees, shifts, payroll settings, invitations, and audit records.",
+  },
+  {
+    name: "External time providers + local clock cache",
+    detail:
+      "Provider samples are advanced using monotonic elapsed time, with freshness limits and fallback.",
+  },
+];
+---
+
+<CaseStudy
+  slug="personal-attendance"
+  description="Personal Attendance: ASP.NET Core, React, and SQL Server with synchronized clocks, company-scoped sessions, correction review, and payroll reporting."
+>
+  <h2>Attendance is a time and trust problem.</h2>
+  <p>
+    A clock-in button is simple. Recording a trustworthy event across time
+    zones, overnight shifts, unreliable external services, and correction
+    requests requires clear boundaries. Personal Attendance places those rules
+    in the backend and keeps attendance history in SQL Server.
+  </p>
+  <h2>Implemented workflows</h2>
+  <ul class="bullets">
+    <li>
+      Company registration, invitations, account activation, and company-scoped
+      login.
+    </li>
+    <li>
+      Clock-in and clock-out using the server’s synchronized clock rather than a
+      timestamp supplied by the browser.
+    </li>
+    <li>
+      Configurable company time zones and payroll-period start dates, with UTC
+      persistence.
+    </li>
+    <li>
+      Monthly attendance reports, work schedules, employee profiles, and
+      compensation settings.
+    </li>
+    <li>
+      Correction submission and manager review, plus audited administrator
+      edits.
+    </li>
+  </ul>
+  <figure>
+    <video
+      controls
+      preload="none"
+      poster="/media/attendance.webp"
+      aria-label="Personal Attendance walkthrough using fictional people"
+    >
+      <source src="/media/attendance.mp4" type="video/mp4" />
+      Your browser does not support video.{" "}
+      <a href="/media/attendance.mp4">Download demo</a>.
+    </video>
+    <figcaption>
+      Existing public product walkthrough · fictional team · English captions
+      are burned into the video · no audio.
+    </figcaption>
+  </figure>
+  <h2>Architecture</h2>
+  <Architecture
+    nodes={nodes}
+    caption="The clock provider is an external dependency of the backend; attendance data remains in SQL Server. The cache and session tickets live in process memory."
+  />
+  <h2>A synchronized clock with explicit failure rules</h2>
+  <p>
+    The time service caches a validated sample for each company zone and
+    advances it using monotonic elapsed time. It compensates by half the
+    measured request duration as a midpoint estimate, without claiming
+    atomic-clock precision. Hourly refresh, a sample expiry limit, provider
+    fallback, and request cooldowns bound failure behavior.
+  </p>
+  <p>
+    When no fresh sample is available, attendance punches can return an explicit
+    unavailable response. The system avoids silently using the browser clock as
+    its source of truth.
+  </p>
+  <h2>Time zones and report semantics</h2>
+  <p>
+    The current implementation defaults new companies to Asia/Jerusalem and
+    supports configurable time zones, including Europe/Zurich. Overnight shifts
+    belong to their clock-in date. A payroll cycle can start mid-month, and
+    pending corrections remain distinguishable from completed shifts.
+  </p>
+  <h2>Sessions, validation, and persistence</h2>
+  <p>
+    Company membership determines the authenticated scope. Session tickets
+    expire after 12 hours and are held in memory, so a backend restart ends
+    active sessions. Invitations are stored in SQL Server, expire after 48
+    hours, and are delivered manually; there is no configured email service.
+  </p>
+  <p>
+    EF Core migrations manage the relational data. Backend and frontend test
+    suites cover clock behavior, attendance workflows, and browser role flows.
+    The repository documents remaining coverage gaps and the limitations of an
+    in-memory session store.
+  </p>
+  <div class="notice">
+    <p>
+      <strong>Current scope.</strong> This is an implemented personal
+      application under continued development. The public demo uses fictional
+      people and does not imply a hosted multi-tenant production service.
+    </p>
+  </div>
+</CaseStudy>

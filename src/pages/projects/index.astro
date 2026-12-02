@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import { projects } from "../../data/projects";
+---
+
+<Base
+  title="Projects"
+  description="Explore Auto4You, Personal Attendance, Travel Planner, and Super Pacman — verified full-stack, data, backend, and C++ projects by Afek Sulimani."
+>
+  <header class="page-heading">
+    <h1>Project portfolio</h1>
+    <p>
+      Real applications, the engineering behind them, and what I’m working on
+      next.
+    </p>
+  </header>
+  {["Currently Building", "Featured Projects", "Completed Projects"].map(
+    (category) => (
+      <section class="project-group">
+        <h2 class="group-heading">{category}</h2>
+        {projects
+          .filter((p) => p.category === category)
+          .map((p) => (
+            <ProjectRow project={p} />
+          ))}
+      </section>
+    ),
+  )}
+</Base>

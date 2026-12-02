@@ -1,0 +1,144 @@
+---
+import "../styles/global.css";
+import { profile } from "../data/profile";
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  ["/", "Home"],
+  ["/about/", "About"],
+  ["/experience/", "Experience"],
+  ["/projects/", "Projects"],
+  ["/resume/", "Resume"],
+  ["/contact/", "Contact"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title} | Afek Sulimani</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={`${title} | Afek Sulimani`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/social.png", Astro.site)} />
+    <meta property="og:image:alt" content="Afek Sulimani — Software Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") || "light";
+      } catch {}
+    </script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: profile.name,
+        jobTitle: profile.title,
+        url: Astro.site,
+        sameAs: [profile.github, profile.linkedin],
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: "Jerusalem Multidisciplinary College",
+        },
+      })}
+    />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header shell">
+      <a href="/" class="brand" aria-label="AS. — Afek Sulimani home">
+        AS<span>.</span>
+      </a>
+      <div class="header-controls">
+        <button id="theme" class="icon-button" aria-label="Switch color theme">
+          ◐
+        </button>
+        <button
+          id="menu"
+          class="icon-button menu-toggle"
+          aria-expanded="false"
+          aria-controls="navigation"
+        >
+          Menu
+        </button>
+      </div>
+      <nav id="navigation" aria-label="Primary navigation">
+        {nav.map(([href, label]) => (
+          <a
+            href={href}
+            aria-current={
+              (
+                href === "/"
+                  ? Astro.url.pathname === "/"
+                  : Astro.url.pathname.startsWith(href)
+              )
+                ? "page"
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+    <main id="main" class="shell" tabindex="-1">
+      <slot />
+    </main>
+    <aside class="contact-band shell">
+      <h2>Let’s build useful software.</h2>
+      <a class="button" href="/contact/">
+        Contact
+      </a>
+    </aside>
+    <footer class="shell">
+      <a class="brand" href="/" aria-label="AS. — Afek Sulimani home">
+        AS<span>.</span>
+      </a>
+      <p>Afek Sulimani · Software Engineer</p>
+      <a href="/resume/">Resume</a>
+      <a href={profile.github}>GitHub</a>
+      <a href={profile.linkedin}>LinkedIn</a>
+      <span>© {new Date().getFullYear()}</span>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>("#menu");
+      menu?.addEventListener("click", () => {
+        const open = menu.getAttribute("aria-expanded") !== "true";
+        menu.setAttribute("aria-expanded", String(open));
+        document.querySelector("#navigation")?.classList.toggle("open", open);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          menu?.getAttribute("aria-expanded") === "true"
+        ) {
+          menu.click();
+          menu.focus();
+        }
+      });
+      document.querySelector("#theme")?.addEventListener("click", () => {
+        const next =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        try {
+          localStorage.setItem("theme", next);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

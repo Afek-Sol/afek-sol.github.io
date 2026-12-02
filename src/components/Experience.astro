@@ -1,0 +1,28 @@
+---
+import { roles } from "../data/profile";
+---
+
+<div class="timeline">
+  {roles.map((r) => (
+    <article class="role">
+      <div class="role-meta">
+        <p>{r.dates}</p>
+        <h2>{r.company}</h2>
+        <p>{r.position}</p>
+      </div>
+      <div>
+        <p class="lead-small">{r.intro}</p>
+        <ul class="bullets">
+          {r.points.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+        <ul class="stack">
+          {r.tech.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  ))}
+</div>

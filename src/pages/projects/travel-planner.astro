@@ -1,0 +1,74 @@
+---
+import CaseStudy from "../../layouts/CaseStudy.astro";
+import Architecture from "../../components/Architecture.astro";
+const nodes = [
+  {
+    name: "React interface",
+    detail:
+      "Trip discovery, authentication, personal trips, daily itineraries, and sharing controls.",
+  },
+  {
+    name: "Spring Boot REST API + Spring Security",
+    detail:
+      "DTO validation, session-derived ownership, public discovery, and protected trip operations.",
+  },
+  {
+    name: "Service layer + Spring Data JPA / Hibernate",
+    detail:
+      "Trip and user operations, persisted relational entities, and response mapping.",
+  },
+  { name: "MySQL", detail: "Users, trips, trip days, hotels, and activities." },
+];
+---
+
+<CaseStudy
+  slug="travel-planner"
+  description="Travel Planner: a React and Spring Boot trip planning application with MySQL, Spring Security, daily itineraries, and public or private sharing."
+>
+  <h2>From dates to a day-by-day plan</h2>
+  <p>
+    Travel Planner helps users organize a trip’s dates, hotels, and activities
+    in one itinerary. Users can keep a trip private or publish it for others to
+    discover and save.
+  </p>
+  <h2>Implemented features</h2>
+  <ul class="bullets">
+    <li>Registration, sign-in, and authenticated personal trip management.</li>
+    <li>Trip date ranges with per-day planning, hotels, and activities.</li>
+    <li>Public trip feed and explicit publication controls.</li>
+    <li>Read access and changes governed by trip ownership.</li>
+  </ul>
+  <h2>Architecture</h2>
+  <Architecture
+    nodes={nodes}
+    caption="Verified current stack. The CV describes an earlier Thymeleaf interface; the current public repository uses React with a Spring Boot REST boundary."
+  />
+  <h2>Ownership belongs on the server</h2>
+  <p>
+    The API derives a user’s identity from Spring Security rather than trusting
+    an owner ID from the browser. Public feed responses include only published
+    trips. Private trips are owner-only, and unauthorized private reads use a
+    not-found response.
+  </p>
+  <h2>Validation and API boundaries</h2>
+  <p>
+    Request DTOs and controller checks validate input before service operations.
+    Date ranges have an explicit upper limit. Response DTOs separate the REST
+    contract from persistence entities, while services coordinate trip and user
+    behavior.
+  </p>
+  <h2>Persistence and testing</h2>
+  <p>
+    MySQL stores the application’s relational data through JPA and Hibernate.
+    The repository includes controller tests and Playwright tests for the React
+    interface. Local setup uses Hibernate schema updates; versioned migrations
+    remain a documented production-hardening step.
+  </p>
+  <div class="notice">
+    <p>
+      <strong>Project status.</strong> A completed application that continues to
+      evolve. The screenshot shows the real React interface; this portfolio does
+      not depend on a running Travel Planner backend.
+    </p>
+  </div>
+</CaseStudy>

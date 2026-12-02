@@ -1,0 +1,89 @@
+---
+import Base from "../layouts/Base.astro";
+import Experience from "../components/Experience.astro";
+import { profile } from "../data/profile";
+---
+
+<Base
+  title="Resume"
+  description="Read Afek Sulimani’s professional resume online or download the English and Hebrew PDFs. Software engineering experience, projects, skills, and education."
+>
+  <header class="page-heading">
+    <h1>Resume</h1>
+    <p>
+      Software Engineer · TypeScript, React, backend systems, SQL, and developer
+      tooling.
+    </p>
+    <div class="actions">
+      <a class="button" href="/resume/afek-sulimani-en.pdf" download>
+        Download English CV
+      </a>
+      <a
+        class="button secondary"
+        href="/resume/afek-sulimani-he.pdf"
+        download
+        lang="he"
+      >
+        Download Hebrew CV
+      </a>
+      <button class="button secondary" id="print">
+        Print resume
+      </button>
+    </div>
+  </header>
+  <section class="resume-html" aria-label="HTML resume">
+    <h2>Afek Sulimani</h2>
+    <p>
+      <a href={`mailto:${profile.email}`}>{profile.email}</a> ·{" "}
+      <a href={profile.linkedin}>LinkedIn</a> ·{" "}
+      <a href={profile.github}>GitHub</a>
+    </p>
+    <p>
+      Software Engineer with hands-on experience building web applications and
+      TypeScript infrastructure, React interfaces, SQL workflows, and
+      AI-assisted engineering tools.
+    </p>
+    <Experience />
+    <h2>Education</h2>
+    <p>
+      B.Sc. in Computer Science · Jerusalem Multidisciplinary College ·
+      2021–2024 · GPA 90/100.
+    </p>
+    <h2>Technical skills</h2>
+    <p>
+      TypeScript, JavaScript, Java, SQL, Python, C++, C; React, Node.js, Spring
+      Boot, Spring MVC, Spring Data JPA, Spring Security, MySQL, MongoDB; Git,
+      CI/CD, Playwright, Claude Code, Cursor, MCP, SFML, CMake.
+    </p>
+    <h2>Projects</h2>
+    <p>
+      <a href="/projects/auto4you/">Auto4You</a> ·{" "}
+      <a href="/projects/personal-attendance/">Personal Attendance</a> ·{" "}
+      <a href="/projects/travel-planner/">Travel Planner</a> ·{" "}
+      <a href="/projects/super-pacman/">Super Pacman</a>
+    </p>
+    <h2>Languages</h2>
+    <p>Hebrew (Native) · English (Fluent)</p>
+  </section>
+  <section class="pdf-section">
+    <h2>English PDF</h2>
+    <object
+      data="/resume/afek-sulimani-en.pdf"
+      type="application/pdf"
+      title="English resume PDF"
+    >
+      <p>
+        Your browser cannot display the PDF.{" "}
+        <a href="/resume/afek-sulimani-en.pdf">Open the English resume</a>.
+      </p>
+    </object>
+    <p>
+      <a href="/resume/afek-sulimani-en.pdf">Open PDF in your browser</a>
+    </p>
+  </section>
+  <script>
+    document
+      .querySelector("#print")
+      ?.addEventListener("click", () => window.print());
+  </script>
+</Base>
