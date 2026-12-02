@@ -22,4 +22,4 @@ GitHub documents that repository references usually redirect, but old profile UR
 
 Until these steps succeed, keep serving the working website at https://afek-sulimani.github.io/ under the correct personal display name.
 
-Official references: [Username changes](https://docs.github.com/en/account-and-profile/concepts/username-changes) and [Changing your username](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/changing-your-username).
+Official references: [Username changes](https://docs.github.com/en/account-and-profile/concepts/username-changes) and [Changing your username](https://docs.github.com/en/account-and-profile/how-tos/account-management/changing-your-username).
