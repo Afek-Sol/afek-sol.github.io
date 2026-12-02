@@ -1,11 +1,12 @@
 # Asset provenance
 
-- Auto4You screenshots and video: captured from the owner’s running local React application, December 2, 2026. Presentation footage only; no application code, model artifacts, raw datasets, registration numbers, credentials, or administrative screens are included. Vehicle names identify the displayed data and do not imply manufacturer sponsorship.
-- Personal Attendance poster and video: from the owner’s public `Afek-Sulimani/personal-attendance` repository, `docs/demo/`. Its README identifies the people and team as fictional.
-- Travel Planner screenshot: actual React homepage from the public `Afek-Sulimani/Travel-planning-project` application. The homepage contains built-in illustrative itinerary artwork; no user records are shown.
-- Super Pacman image: actual `src/Door.cpp` excerpt from the owner’s public `Afek-Sulimani/Pacman_Project` source, rendered on a plain reading surface. No game sprites or music are redistributed. The gameplay video stays at its existing public source.
-- Public CVs: recreated from the owner’s English and Hebrew CVs. Heebo is embedded under the SIL Open Font License; the font license is retained in `public/resume/Heebo-LICENSE.txt`.
-- Favicon and social image: original text-based assets generated for this portfolio. System sans-serif typography is used on the website, avoiding external font requests.
-- Private design reference: created using the built-in image generation tool. It is not used as application footage and is not published in the website repository.
+- Personal Attendance poster and video: existing public `Afek-Sulimani/personal-attendance` repository, `docs/demo/`. Its README identifies the team as fictional. English captions are burned into the existing silent video.
+- Travel Planner screenshot: actual React homepage from the public `Afek-Sulimani/Travel-planning-project` application. Its built-in itinerary artwork is illustrative; no private user records are shown.
+- Super Pacman: no bundled preview image, sprites, or music. Its existing public gameplay demo remains linked at its original location.
+- Auto4You: no screenshots, video, captions, poster, interactive demo, architecture diagram, or private implementation artifacts are included in the current source tree or build. Old public history was not rewritten.
+- Website font: self-hosted Inter Variable from Fontsource, SIL Open Font License. The license is retained in `public/fonts/Inter-LICENSE.txt`.
+- CV font: Heebo, SIL Open Font License. Its license is retained in `public/resume/Heebo-LICENSE.txt`. Sanitized resume templates and the font source support reproducible updates.
+- Favicon and social image: original text-based portfolio assets. The social image is generated from the centralized profile with Inter.
+- Private design reference: generated using the built-in image generation tool and excluded from website publication. Generated placeholder copy was corrected against verified facts.
 
-No stock photographs, generated personal portrait, commercial music, third-party game artwork, employer screenshots, or private source exports are bundled.
+No generated personal portrait, fake application footage, commercial music, employer screenshots, or private dataset exports are bundled.

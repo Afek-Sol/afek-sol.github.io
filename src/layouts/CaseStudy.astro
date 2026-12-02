@@ -1,6 +1,7 @@
 ---
 import Base from "./Base.astro";
 import { projects } from "../data/projects";
+import { profile } from "../data/profile";
 interface Props {
   slug: string;
   description: string;
@@ -28,15 +29,32 @@ const project = projects.find((p) => p.slug === slug)!;
       </a>
     )}
   </header>
-  <slot name="media">
-    <img
-      class="case-cover"
-      src={project.image}
-      alt={project.alt}
-      width="1440"
-      height="900"
-    />
-  </slot>
+  {project.media && (
+    <figure class="case-visual">
+      {project.media.video ? (
+        <>
+          <video
+            controls
+            preload="none"
+            poster={project.media.image}
+            aria-label={`${project.name} application walkthrough using fictional data`}
+          >
+            <source src={project.media.video} type="video/mp4" />
+            Your browser does not support video.
+          </video>
+          <figcaption>{project.media.caption}</figcaption>
+        </>
+      ) : (
+        <img
+          class="case-cover"
+          src={project.media.image}
+          alt={project.media.alt}
+          width="1440"
+          height="900"
+        />
+      )}
+    </figure>
+  )}
   <div class="case-grid">
     <article class="case-body">
       <slot />
@@ -44,11 +62,9 @@ const project = projects.find((p) => p.slug === slug)!;
     <aside class="case-aside">
       <h2>Project context</h2>
       <p>
-        {slug === "auto4you"
-          ? "Independent personal project. Repository remains private. The portfolio contains only reviewed presentation assets and original demo code."
-          : slug === "super-pacman"
-            ? "Academic project by Afek Sulimani, as credited in the public repository."
-            : "Personal software project. Implementation details were checked against the current public repository."}
+        {project.secondary
+          ? `Academic project by ${profile.name}. See the public repository for source and project history.`
+          : "Personal software project with publicly available source."}
       </p>
       <h2>Explore</h2>
       {projects

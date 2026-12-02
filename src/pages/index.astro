@@ -1,93 +1,76 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectRow from "../components/ProjectRow.astro";
+import Icon from "../components/Icon.astro";
 import { projects } from "../data/projects";
 import { profile } from "../data/profile";
 ---
 
 <Base
   title="Software Engineer"
-  description="Afek Sulimani builds full-stack applications, backend services, and TypeScript infrastructure. Explore professional experience and real software projects."
+  description={`${profile.name} builds backend services, full-stack applications, and developer tools. Explore experience at Taboola and Voya Tourism, selected projects, and the resume.`}
 >
   <section class="hero">
-    <div>
-      <h1>Afek Sulimani</h1>
-      <p class="title">Software Engineer</p>
-      <p class="intro">
-        I build full-stack applications, dependable backend services, and
-        automation that makes software easier to ship.
-      </p>
-      <div class="actions">
-        <a class="button" href="/projects/">
-          View Projects
-        </a>
-        <a
-          class="button secondary"
-          href="/resume/afek-sulimani-en.pdf"
-          download
-        >
-          Download Resume
-        </a>
-      </div>
-      <div class="social">
-        <a href={profile.github}>GitHub</a>
-        <a href={profile.linkedin}>LinkedIn</a>
-        <a href={`mailto:${profile.email}`}>Email</a>
-      </div>
+    <h1>Hi, I’m {profile.name}.</h1>
+    <p class="title">{profile.title}</p>
+    <p class="intro">
+      I build reliable backend services, full-stack applications, and developer
+      tools.
+    </p>
+    <p class="background-line">
+      <a href="/experience/">Previously at Taboola</a>
+      <span aria-hidden="true"> · </span>
+      <a href="/about/">B.Sc. Computer Science · GPA {profile.education.gpa}</a>
+    </p>
+    <div class="actions">
+      <a class="button" href="/projects/">
+        View Projects
+      </a>
+      <a class="button secondary" href={profile.cv.en} download>
+        Download CV
+      </a>
+      <a class="contact-action" href="/contact/">
+        Contact Me
+      </a>
     </div>
-    <div class="capabilities">
-      <div>
-        <h2>Full-stack development</h2>
-        <p>
-          React interfaces connected to APIs, authentication, and persistent
-          data.
-        </p>
-      </div>
-      <div>
-        <h2>Backend & data</h2>
-        <p>
-          Java and ASP.NET Core services, SQL, and data ingestion workflows.
-        </p>
-      </div>
-      <div>
-        <h2>Test automation</h2>
-        <p>
-          TypeScript infrastructure, Playwright, and AI-assisted delivery
-          workflows.
-        </p>
-      </div>
+    <div class="social">
+      <a href={profile.github}>
+        <Icon name="github" />
+        GitHub
+      </a>
+      <a href={profile.linkedin}>
+        <Icon name="linkedin" />
+        LinkedIn
+      </a>
+      <a href={`mailto:${profile.email}`}>
+        <Icon name="email" />
+        Email
+      </a>
     </div>
-  </section>
-  <section class="proof" aria-label="Background">
-    <a href="/experience/">
-      <strong>Taboola</strong>
-      <span>Software engineering experience</span>
-    </a>
-    <a href="/projects/">
-      <strong>Full-stack projects</strong>
-      <span>From data to working applications</span>
-    </a>
-    <a href="/about/">
-      <strong>Computer Science</strong>
-      <span>B.Sc. · GPA 90/100</span>
-    </a>
+    <ul class="strengths" aria-label="Main technologies">
+      <li>React & TypeScript</li>
+      <li>Java & Spring Boot</li>
+      <li>APIs & SQL</li>
+      <li>CI/CD</li>
+    </ul>
   </section>
   <section class="selected">
     <div class="section-heading">
-      <h2>Selected work</h2>
+      <h2>Selected Projects</h2>
       <a href="/projects/">All projects</a>
     </div>
-    <ProjectRow project={projects[0]} featured />
-    {projects.slice(1).map((p) => (
-      <div class="compact-project">
-        <h3>
-          <a href={`/projects/${p.slug}/`}>{p.name}</a>
-        </h3>
-        <p>{p.summary}</p>
-        <a href={`/projects/${p.slug}/`} aria-label={`View project: ${p.name}`}>
-          View project
-        </a>
-      </div>
-    ))}
+    {projects
+      .filter((p) => p.category === "Selected Projects")
+      .map((p) => (
+        <ProjectRow project={p} />
+      ))}
+  </section>
+  <section class="building">
+    <h2>Currently Building</h2>
+    {projects
+      .filter((p) => p.category === "Currently Building")
+      .map((p) => (
+        <ProjectRow project={p} />
+      ))}
   </section>
 </Base>

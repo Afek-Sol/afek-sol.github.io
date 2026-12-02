@@ -1,26 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import Experience from "../components/Experience.astro";
+import { profile } from "../data/profile";
 ---
 
 <Base
   title="Experience"
-  description="Afek Sulimani’s engineering experience at Taboola and Voya Tourism: TypeScript infrastructure, React, SQL, CI/CD, and AI-assisted developer tooling."
+  description={`${profile.name}’s professional experience at Taboola and Voya Tourism: TypeScript infrastructure, React, SQL, CI/CD, and developer tooling.`}
 >
   <header class="page-heading">
-    <h1>Professional experience</h1>
-    <p>
-      Building software, improving delivery, and taking work from requirements
-      to release.
-    </p>
+    <h1>Experience</h1>
+    <p>Engineering contributions, from requirements to production.</p>
   </header>
   <Experience />
-  <section class="education">
-    <h2>B.Sc. in Computer Science</h2>
-    <p>Jerusalem Multidisciplinary College · 2021–2024 · GPA 90/100</p>
-    <p>
-      Student mentoring in OOP and C++, alongside coursework in algorithms, data
-      structures, and software design.
-    </p>
-  </section>
 </Base>

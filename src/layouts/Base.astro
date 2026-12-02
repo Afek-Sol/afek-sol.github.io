@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { profile } from "../data/profile";
+import Icon from "../components/Icon.astro";
 interface Props {
   title: string;
   description: string;
@@ -18,28 +19,42 @@ const nav = [
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="color-scheme" content="light dark" />
-    <title>{title} | Afek Sulimani</title>
+    <meta name="color-scheme" content="dark light" />
+    <style is:inline>
+      html {
+        background: #09090b;
+        color-scheme: dark;
+      }
+      html[data-theme="light"] {
+        background: #fff;
+        color-scheme: light;
+      }
+    </style>
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem("theme");
+        if (stored === "light" || stored === "dark")
+          document.documentElement.dataset.theme = stored;
+      } catch {}
+    </script>
+    <title>{title} | {profile.name}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:title" content={`${title} | Afek Sulimani`} />
+    <meta property="og:title" content={`${title} | ${profile.name}`} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL("/social.png", Astro.site)} />
-    <meta property="og:image:alt" content="Afek Sulimani — Software Engineer" />
+    <meta
+      property="og:image:alt"
+      content={`${profile.name} — ${profile.title}`}
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("theme") || "light";
-      } catch {}
-    </script>
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
@@ -51,7 +66,7 @@ const nav = [
         sameAs: [profile.github, profile.linkedin],
         alumniOf: {
           "@type": "CollegeOrUniversity",
-          name: "Jerusalem Multidisciplinary College",
+          name: profile.education.college,
         },
       })}
     />
@@ -61,12 +76,18 @@ const nav = [
       Skip to content
     </a>
     <header class="site-header shell">
-      <a href="/" class="brand" aria-label="AS. — Afek Sulimani home">
+      <a href="/" class="brand" aria-label={`AS. — ${profile.name} home`}>
         AS<span>.</span>
       </a>
       <div class="header-controls">
-        <button id="theme" class="icon-button" aria-label="Switch color theme">
-          ◐
+        <button
+          id="theme"
+          class="icon-button"
+          aria-label="Toggle color theme"
+          aria-pressed="true"
+          title="Use light theme"
+        >
+          <Icon name="theme" />
         </button>
         <button
           id="menu"
@@ -99,20 +120,15 @@ const nav = [
     <main id="main" class="shell" tabindex="-1">
       <slot />
     </main>
-    <aside class="contact-band shell">
-      <h2>Let’s build useful software.</h2>
-      <a class="button" href="/contact/">
-        Contact
-      </a>
-    </aside>
     <footer class="shell">
-      <a class="brand" href="/" aria-label="AS. — Afek Sulimani home">
-        AS<span>.</span>
+      <a href="/" class="footer-name">
+        {profile.name}
       </a>
-      <p>Afek Sulimani · Software Engineer</p>
+      <a href={`mailto:${profile.email}`}>
+        <Icon name="email" />
+        {profile.email}
+      </a>
       <a href="/resume/">Resume</a>
-      <a href={profile.github}>GitHub</a>
-      <a href={profile.linkedin}>LinkedIn</a>
       <span>© {new Date().getFullYear()}</span>
     </footer>
     <script>
@@ -131,13 +147,24 @@ const nav = [
           menu.focus();
         }
       });
-      document.querySelector("#theme")?.addEventListener("click", () => {
+      const theme = document.querySelector<HTMLButtonElement>("#theme");
+      function syncTheme() {
+        const dark = document.documentElement.dataset.theme !== "light";
+        theme?.setAttribute("aria-pressed", String(dark));
+        theme?.setAttribute(
+          "title",
+          dark ? "Use light theme" : "Use dark theme",
+        );
+      }
+      syncTheme();
+      theme?.addEventListener("click", () => {
         const next =
-          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          document.documentElement.dataset.theme === "light" ? "dark" : "light";
         document.documentElement.dataset.theme = next;
         try {
           localStorage.setItem("theme", next);
         } catch {}
+        syncTheme();
       });
     </script>
   </body>

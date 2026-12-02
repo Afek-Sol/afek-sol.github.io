@@ -1,42 +1,51 @@
 ---
-import type { projects } from "../data/projects";
+import type { Project } from "../data/projects";
 interface Props {
-  project: (typeof projects)[number];
-  featured?: boolean;
+  project: Project;
 }
-const { project: p, featured = false } = Astro.props;
+const { project: p } = Astro.props;
 ---
 
-<article class:list={["project-row", { featured }]}>
-  <a
-    href={`/projects/${p.slug}/`}
-    class="project-media"
-    tabindex="-1"
-    aria-hidden="true"
-  >
-    <img src={p.image} alt="" width="1440" height="900" loading="lazy" />
-  </a>
-  <div>
+<article
+  class:list={[
+    "project-row",
+    { "has-media": !!p.media, "secondary-project": p.secondary },
+  ]}
+>
+  {p.media && (
+    <a
+      href={`/projects/${p.slug}/`}
+      class="project-media"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <img
+        src={p.media.image}
+        alt=""
+        width="1440"
+        height="900"
+        loading="lazy"
+      />
+    </a>
+  )}
+  <div class="project-copy">
     <p class="status">{p.status}</p>
-    <h2>
+    <h3>
       <a href={`/projects/${p.slug}/`}>{p.name}</a>
-    </h2>
+    </h3>
     <p>{p.summary}</p>
     <ul class="stack" aria-label="Technology stack">
       {p.stack.map((t) => (
         <li>{t}</li>
       ))}
     </ul>
-    <div class="actions">
-      <a
-        class={featured ? "button" : "text-link"}
-        href={`/projects/${p.slug}/`}
-      >
-        View {featured ? "case study" : "project"}
+    <div class="project-actions">
+      <a href={`/projects/${p.slug}/`} aria-label={`View Project: ${p.name}`}>
+        View Project
       </a>
       {p.repo && (
-        <a class="text-link" href={p.repo}>
-          GitHub repository
+        <a href={p.repo} aria-label={`GitHub: ${p.name}`}>
+          GitHub
         </a>
       )}
     </div>

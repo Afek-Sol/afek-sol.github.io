@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import { profile } from "../data/profile";
 ---
 
 <Base
   title="Page not found"
-  description="This page could not be found. Return to Afek Sulimani’s portfolio."
+  description={`This page could not be found. Return to ${profile.name}’s portfolio.`}
 >
   <section class="page-heading">
     <h1>Page not found</h1>

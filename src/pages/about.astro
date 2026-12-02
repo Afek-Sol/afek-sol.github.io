@@ -1,52 +1,61 @@
 ---
 import Base from "../layouts/Base.astro";
+import { profile } from "../data/profile";
 ---
 
 <Base
   title="About"
-  description="Meet Afek Sulimani, a Software Engineer with experience at Taboola and Voya Tourism and a B.Sc. in Computer Science."
+  description={`Meet ${profile.name}, a Software Engineer working across frontend, backend, data, and developer tooling.`}
 >
   <header class="page-heading">
     <h1>About me</h1>
     <p>
-      I enjoy connecting the pieces that turn a useful idea into dependable
-      software.
+      I like understanding the whole system, then making its pieces work well
+      together.
     </p>
   </header>
   <div class="editorial">
     <section>
-      <h2>Across the product</h2>
+      <h2>How I approach engineering</h2>
       <p>
-        I’m a Software Engineer with experience in TypeScript infrastructure,
-        React feature development, SQL workflows, and AI-assisted engineering.
-        At Taboola, my work focuses on reliability, production stability, and
-        developer tooling. Before that, I delivered React features at Voya
-        Tourism.
+        My work spans React interfaces, TypeScript infrastructure, backend
+        services, and SQL workflows. I enjoy moving between the user’s problem
+        and the implementation details that make a product dependable.
       </p>
       <p>
-        My personal projects give me room to work across the entire system:
-        understanding a problem, shaping data, designing an API, building the
-        interface, and testing the result.
+        Professional work at Taboola and Voya Tourism taught me to carry
+        features and tools from requirements through testing and release.
+        Personal projects give me room to design an entire application and learn
+        from the tradeoffs along the way.
       </p>
-      <h2>What I’m building</h2>
+      <h2>What matters in the work</h2>
       <p>
-        Auto4You is my ongoing exploration of the Israeli vehicle market. It
-        brings fragmented catalog and pricing information into a clearer
-        discovery and research experience. The difficult work is preserving data
-        identity, showing uncertainty, and making missing information visible.
+        Clear interfaces between components. Data that keeps its meaning. Tests
+        that cover important behavior. Tools that help people deliver software
+        with confidence.
       </p>
-      <a class="text-link" href="/projects/auto4you/">
-        Explore Auto4You
-      </a>
+      <p>
+        I use AI-assisted development where it makes the engineering process
+        more useful, while keeping validation, review, and maintainability part
+        of the workflow.
+      </p>
+      <div class="actions">
+        <a class="text-link" href="/experience/">
+          Professional experience
+        </a>
+        <a class="text-link" href="/projects/">
+          Selected projects
+        </a>
+      </div>
     </section>
     <aside class="fact-panel">
       <h2>Education</h2>
       <p>
-        <strong>B.Sc. in Computer Science</strong>
+        <strong>{profile.education.degree}</strong>
         <br />
-        Jerusalem Multidisciplinary College
+        {profile.education.college}
         <br />
-        2021–2024 · GPA 90/100
+        {profile.education.dates} · GPA {profile.education.gpa}
       </p>
       <p>
         Algorithms, data structures, object-oriented programming, and software
@@ -62,7 +71,6 @@ import Base from "../layouts/Base.astro";
         <br />
         English · Fluent
       </p>
-      <a href="/experience/">Professional experience</a>
     </aside>
   </div>
 </Base>

@@ -1,9 +1,66 @@
-export const projects = [
+import { profile } from "./profile.ts";
+export interface ProjectMedia {
+  image: string;
+  alt: string;
+  video?: string;
+  caption?: string;
+}
+export interface Project {
+  slug: string;
+  name: string;
+  summary: string;
+  status: string;
+  category: "Selected Projects" | "Currently Building";
+  stack: string[];
+  media?: ProjectMedia;
+  repo?: string;
+  secondary?: boolean;
+}
+export const projects: Project[] = [
+  {
+    slug: "personal-attendance",
+    name: "Personal Attendance",
+    summary: "Attendance, synchronized company clocks, and payroll reporting.",
+    status: "Implemented · ongoing development",
+    category: "Selected Projects",
+    stack: ["ASP.NET Core", "React", "TypeScript", "SQL Server"],
+    media: {
+      image: "/media/attendance.webp",
+      alt: "Personal Attendance monthly report using fictional demo data",
+      video: "/media/attendance.mp4",
+      caption:
+        "Real application walkthrough · fictional team · English captions · no audio",
+    },
+    repo: profile.github + "/personal-attendance",
+  },
+  {
+    slug: "travel-planner",
+    name: "Travel Planner",
+    summary: "Trip planning and sharing, from dates to daily itineraries.",
+    status: "Completed application",
+    category: "Selected Projects",
+    stack: ["Java", "Spring Boot", "React", "MySQL"],
+    media: {
+      image: "/media/travel.webp",
+      alt: "Actual Travel Planner React homepage",
+    },
+    repo: profile.github + "/Travel-planning-project",
+  },
+  {
+    slug: "super-pacman",
+    name: "Super Pacman",
+    summary:
+      "A C++ game exploring character states, object ownership, and collision behavior.",
+    status: "Completed academic project",
+    category: "Selected Projects",
+    stack: ["C++", "SFML", "CMake"],
+    repo: profile.github + "/Pacman_Project",
+    secondary: true,
+  },
   {
     slug: "auto4you",
     name: "Auto4You",
-    summary:
-      "Making fragmented vehicle data useful for purchasing and ownership decisions in Israel.",
+    summary: "Vehicle Intelligence Platform for the Israeli automotive market.",
     status: "In active development",
     category: "Currently Building",
     stack: [
@@ -14,44 +71,5 @@ export const projects = [
       "PostgreSQL",
       "Python",
     ],
-    image: "/media/auto4you-home.webp",
-    alt: "Real Auto4You homepage with vehicle discovery navigation",
-    repo: null,
-  },
-  {
-    slug: "personal-attendance",
-    name: "Personal Attendance",
-    summary:
-      "Company-aware attendance, synchronized clocks, and payroll-period reporting.",
-    status: "Implemented · ongoing development",
-    category: "Featured Projects",
-    stack: ["ASP.NET Core 10", "React", "TypeScript", "SQL Server"],
-    image: "/media/attendance.webp",
-    alt: "Personal Attendance application walkthrough using a fictional team",
-    repo: "https://github.com/Afek-Sulimani/personal-attendance",
-  },
-  {
-    slug: "travel-planner",
-    name: "Travel Planner",
-    summary:
-      "Plan daily itineraries, manage hotels and activities, and share trips with other travelers.",
-    status: "Completed application · evolving",
-    category: "Completed Projects",
-    stack: ["Java", "Spring Boot", "React", "MySQL", "Spring Security"],
-    image: "/media/travel.webp",
-    alt: "Real Travel Planner application homepage",
-    repo: "https://github.com/Afek-Sulimani/Travel-planning-project",
-  },
-  {
-    slug: "super-pacman",
-    name: "Super Pacman",
-    summary:
-      "A multi-level C++ game exploring object lifecycles, character states, and collision behavior.",
-    status: "Completed academic project",
-    category: "Completed Projects",
-    stack: ["C++", "SFML", "CMake", "OOP"],
-    image: "/media/pacman.webp",
-    alt: "Real C++ source excerpt from the public Super Pacman repository",
-    repo: "https://github.com/Afek-Sulimani/Pacman_Project",
   },
 ];

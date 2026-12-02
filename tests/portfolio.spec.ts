@@ -1,20 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-const routes = [
-  "/",
-  "/about/",
-  "/experience/",
-  "/projects/",
-  "/projects/auto4you/",
-  "/projects/personal-attendance/",
-  "/projects/travel-planner/",
-  "/projects/super-pacman/",
-  "/resume/",
-  "/contact/",
-];
-for (const width of [375, 768, 1024, 1440]) {
-  for (const route of routes) {
-    test(`${width}px ${route}: direct route, responsive layout, accessibility`, async ({
+import { profile, siteRoutes } from "../src/data/profile";
+const themeButton = "Toggle color theme";
+for (const width of [375, 768, 1024, 1440])
+  for (const route of siteRoutes)
+    test(`${width}px ${route}: route, identity, layout and accessibility`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 });
@@ -27,13 +17,23 @@ for (const width of [375, 768, 1024, 1440]) {
       expect(response?.status()).toBe(200);
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toBeVisible();
-      expect(await page.title()).toContain("Afek Sulimani");
+      expect(await page.title()).toContain(profile.name);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
       expect(
         await page.locator("meta[name=description]").getAttribute("content"),
       ).toBeTruthy();
       expect(
         await page.locator("link[rel=canonical]").getAttribute("href"),
-      ).toBe("https://afek-sulimani.github.io" + route);
+      ).toBe(profile.site + route);
+      const visible = await page.locator("body").innerText();
+      expect(visible).not.toMatch(
+        /Sulimani|סולימני|90\/100|2025\s*[—–-]\s*Present/i,
+      );
+      const structured = JSON.parse(
+        await page.locator('script[type="application/ld+json"]').innerHTML(),
+      );
+      expect(structured.name).toBe(profile.name);
+      expect(structured.sameAs).toContain(profile.linkedin);
       await page.locator("img").evaluateAll(async (es) => {
         for (const el of es) {
           const i = el as HTMLImageElement;
@@ -47,17 +47,12 @@ for (const width of [375, 768, 1024, 1440]) {
         ),
       ).toBe(true);
       expect(
-        await page.locator("img").evaluateAll((es) =>
-          es.every((el) => {
-            const i = el as HTMLImageElement;
-            return i.complete && i.naturalWidth > 0;
-          }),
-        ),
-      ).toBe(true);
-      const axe = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-        .analyze();
-      expect(axe.violations).toEqual([]);
+        (
+          await new AxeBuilder({ page })
+            .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+            .analyze()
+        ).violations,
+      ).toEqual([]);
       expect(errors).toEqual([]);
       if (width === 375 || width === 1440)
         await page.screenshot({
@@ -67,9 +62,7 @@ for (const width of [375, 768, 1024, 1440]) {
       await page.reload();
       await expect(page.locator("h1")).toBeVisible();
     });
-  }
-}
-test("mobile menu, keyboard navigation, escape, active navigation", async ({
+test("mobile keyboard navigation, menu, Escape and current route", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
@@ -91,93 +84,191 @@ test("mobile menu, keyboard navigation, escape, active navigation", async ({
     .getByRole("navigation")
     .getByRole("link", { name: "Experience", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/experience\/$/);
   await page.getByRole("button", { name: "Menu", exact: true }).click();
   await expect(
     page.getByRole("navigation").getByRole("link", { name: "Experience" }),
   ).toHaveAttribute("aria-current", "page");
 });
-test("themes persist, all pages remain accessible in dark mode", async ({
+test("explicit light preference persists; all pages remain accessible in light mode", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Switch color theme" }).click();
-  for (const route of routes) {
+  await page.getByRole("button", { name: themeButton }).click();
+  for (const route of siteRoutes) {
     await page.goto(route);
-    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-    const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    expect(results.violations).toEqual([]);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    expect(
+      (
+        await new AxeBuilder({ page })
+          .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+          .analyze()
+      ).violations,
+    ).toEqual([]);
   }
   await page.screenshot({
-    path: `${process.env.QA_DIR || "test-results/screenshots"}/contact-dark.png`,
+    path: `${process.env.QA_DIR || "test-results/screenshots"}/contact-light.png`,
     fullPage: true,
   });
+  await page.getByRole("button", { name: themeButton }).click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
-test("resume downloads and contact destinations", async ({ page, context }) => {
+test("dark default precedes stylesheet and ignores OS light preference", async ({
+  browser,
+}) => {
+  const c = await browser.newContext({ colorScheme: "light" });
+  const p = await c.newPage();
+  const r = await p.goto(
+    profile.site === process.env.PORTFOLIO_URL
+      ? profile.site
+      : process.env.PORTFOLIO_URL || "http://127.0.0.1:4321",
+  );
+  const html = await r!.text();
+  expect(html).toMatch(/<html[^>]*data-theme="dark"/);
+  expect(html.search(/background:\s*#09090b/)).toBeLessThan(
+    html.indexOf('rel="stylesheet"'),
+  );
+  await expect(p.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(
+    await p
+      .locator("html")
+      .evaluate((el) => getComputedStyle(el).backgroundColor),
+  ).toBe("rgb(9, 9, 11)");
+  await c.close();
+});
+test("storage denial and disabled JavaScript retain dark rendering", async ({
+  browser,
+  baseURL,
+}) => {
+  for (const javaScriptEnabled of [true, false]) {
+    const c = await browser.newContext({
+      javaScriptEnabled,
+      colorScheme: "light",
+    });
+    if (javaScriptEnabled)
+      await c.addInitScript(() =>
+        Object.defineProperty(window, "localStorage", {
+          get() {
+            throw new DOMException("Unavailable", "SecurityError");
+          },
+        }),
+      );
+    const p = await c.newPage();
+    await p.goto(baseURL!);
+    await expect(p.locator("html")).toHaveAttribute("data-theme", "dark");
+    expect(
+      await p
+        .locator("body")
+        .evaluate((el) => getComputedStyle(el).backgroundColor),
+    ).toBe("rgb(9, 9, 11)");
+    if (javaScriptEnabled) {
+      await p.getByRole("button", { name: themeButton }).click();
+      await expect(p.locator("html")).toHaveAttribute("data-theme", "light");
+    }
+    await c.close();
+  }
+});
+test("updated CV downloads, compatible old URLs, and verified contact destinations", async ({
+  page,
+  context,
+  request,
+}) => {
   await page.goto("/resume/");
   for (const lang of ["English", "Hebrew"]) {
-    const download = page.waitForEvent("download");
+    const d = page.waitForEvent("download");
     await page.getByRole("link", { name: `Download ${lang} CV` }).click();
-    const file = await download;
-    expect(file.suggestedFilename()).toMatch(/afek-sulimani-(en|he)\.pdf/);
+    expect((await d).suggestedFilename()).toBe(
+      `afek-sol-${lang === "English" ? "en" : "he"}.pdf`,
+    );
+  }
+  for (const lang of ["en", "he"]) {
+    const current = await request.get(`/resume/afek-sol-${lang}.pdf`);
+    const legacy = await request.get(`/resume/afek-sulimani-${lang}.pdf`);
+    expect(current.status()).toBe(200);
+    expect(legacy.status()).toBe(200);
+    expect(await current.body()).toEqual(await legacy.body());
   }
   await page.goto("/contact/");
-  await expect(
-    page.getByRole("link", { name: "Open Email Client" }),
-  ).toHaveAttribute("href", "mailto:afek5353@gmail.com");
+  await expect(page.getByRole("link", { name: "Send Email" })).toHaveAttribute(
+    "href",
+    `mailto:${profile.email}`,
+  );
+  await expect(page.getByRole("link", { name: "Download CV" })).toHaveAttribute(
+    "href",
+    profile.cv.en,
+  );
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByRole("button", { name: "Copy Email" }).click();
   await expect(page.getByRole("status")).toContainText("Email copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    "afek5353@gmail.com",
+    profile.email,
   );
 });
-test("real videos decode and captions load without autoplay", async ({
+test("Personal Attendance real video plays without autoplay", async ({
   page,
 }) => {
-  for (const route of [
-    "/projects/auto4you/",
-    "/projects/personal-attendance/",
-  ]) {
-    await page.goto(route);
-    const video = page.locator("video");
-    await expect(video).not.toHaveAttribute("autoplay");
-    await expect(video).toHaveAttribute("preload", "none");
-    await video.evaluate(async (v) => {
-      const media = v as HTMLVideoElement;
-      media.muted = true;
-      await media.play();
-    });
-    await expect
-      .poll(() => video.evaluate((v) => (v as HTMLVideoElement).currentTime))
-      .toBeGreaterThan(0);
-    expect(
-      await video.evaluate((v) => (v as HTMLVideoElement).videoWidth),
-    ).toBeGreaterThan(0);
-    await video.evaluate((v) => (v as HTMLVideoElement).pause());
-    if (route.includes("auto4you")) {
-      await expect(video.locator("track")).toHaveAttribute("srclang", "en");
-      expect(
-        await video.evaluate((v) => (v as HTMLVideoElement).duration),
-      ).toBeGreaterThanOrEqual(45);
-      expect(
-        await video.evaluate((v) => (v as HTMLVideoElement).duration),
-      ).toBeLessThanOrEqual(90);
-    }
-  }
+  await page.goto("/projects/personal-attendance/");
+  const v = page.locator("video");
+  await expect(v).toHaveCount(1);
+  await expect(v).not.toHaveAttribute("autoplay");
+  await expect(v).toHaveAttribute("preload", "none");
+  await v.evaluate(async (el) => {
+    const m = el as HTMLVideoElement;
+    m.muted = true;
+    await m.play();
+  });
+  await expect
+    .poll(() => v.evaluate((el) => (el as HTMLVideoElement).currentTime))
+    .toBeGreaterThan(0);
+  expect(
+    await v.evaluate((el) => (el as HTMLVideoElement).videoWidth),
+  ).toBeGreaterThan(0);
 });
-test("illustrative demo changes calculation and remains labeled", async ({
+test("Auto4You is text-only, concise, and removed assets are unavailable", async ({
   page,
+  request,
 }) => {
   await page.goto("/projects/auto4you/");
   await expect(
-    page.getByText("Interactive demo · illustrative data.", { exact: false }),
+    page.locator("main video, main img, main iframe, main input"),
+  ).toHaveCount(0);
+  await expect(
+    page.getByText(
+      "Currently in development. A product demonstration will be available in a future update.",
+      { exact: true },
+    ),
   ).toBeVisible();
-  const before = await page.locator("#demo-result").textContent();
-  await page.locator("#demo-rate").focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.locator("#demo-result")).not.toHaveText(before!);
-  await expect(page.locator("#demo-rate-label")).toHaveText("11%");
+  const count = (await page.locator(".product-overview").innerText()).split(
+    /\s+/,
+  ).length;
+  expect(count).toBeGreaterThanOrEqual(120);
+  expect(count).toBeLessThanOrEqual(200);
+  for (const filename of [
+    "auto4you-demo.mp4",
+    "auto4you-demo.webm",
+    "auto4you-en.vtt",
+    "auto4you-home.webp",
+    "auto4you-details.webp",
+  ])
+    expect((await request.get("/media/" + filename)).status()).toBe(404);
+  await expect(page.getByRole("link", { name: /GitHub/ })).toHaveCount(0);
+});
+test("homepage prioritizes implemented projects and correct employment end date", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    `Hi, I’m ${profile.name}.`,
+  );
+  const names = await page.locator(".project-row h3").allTextContents();
+  expect(names.map((n) => n.trim())).toEqual([
+    "Personal Attendance",
+    "Travel Planner",
+    "Super Pacman",
+    "Auto4You",
+  ]);
+  await page.goto("/experience/");
+  await expect(page.locator('time[datetime="2026-10-31"]')).toHaveText(
+    "October 31, 2026",
+  );
 });

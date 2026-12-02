@@ -1,8 +1,8 @@
+import { profile } from "../src/data/profile.ts";
+import { projects } from "../src/data/projects.ts";
 const urls = [
-  "https://github.com/Afek-Sulimani",
-  "https://github.com/Afek-Sulimani/personal-attendance",
-  "https://github.com/Afek-Sulimani/Travel-planning-project",
-  "https://github.com/Afek-Sulimani/Pacman_Project",
+  profile.github,
+  ...projects.filter((p) => p.repo).map((p) => p.repo),
   "https://github.com/user-attachments/assets/1917c1f4-1779-4b25-a22f-6face5e39c55",
 ];
 for (const url of urls) {
