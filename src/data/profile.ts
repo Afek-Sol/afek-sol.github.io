@@ -1,14 +1,14 @@
 // Display identity and verified destinations are centralized here.
-// Keep the working origin until the account owner completes a GitHub username migration.
+// GitHub account and portfolio origin migrated together; LinkedIn is independently verified.
 export const profile = {
   name: "Afek Sol",
   nameHe: "אפק סול",
   title: "Software Engineer",
   email: "afek5353@gmail.com",
-  github: "https://github.com/Afek-Sulimani",
+  github: "https://github.com/Afek-Sol",
   linkedin: "https://www.linkedin.com/in/afek-sulimani/",
-  site: "https://afek-sulimani.github.io",
-  repository: "https://github.com/Afek-Sulimani/afek-sulimani.github.io",
+  site: "https://afek-sol.github.io",
+  repository: "https://github.com/Afek-Sol/afek-sol.github.io",
   cv: { en: "/resume/afek-sol-en.pdf", he: "/resume/afek-sol-he.pdf" },
   education: {
     degree: "B.Sc. in Computer Science",

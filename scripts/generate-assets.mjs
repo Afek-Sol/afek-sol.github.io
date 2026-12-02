@@ -13,6 +13,7 @@ for (const lang of ["en", "he"]) {
   html = html
     .replaceAll("{{name}}", profile.name)
     .replaceAll("{{nameHe}}", profile.nameHe)
+    .replaceAll("{{github}}", profile.github)
     .replaceAll("{{font}}", font);
   await p.setContent(html);
   await p.evaluate(() => document.fonts.ready);

@@ -2,11 +2,11 @@
 
 A professional, dark-first portfolio built with Astro and TypeScript. Every page is statically generated and deployed through GitHub Actions to GitHub Pages.
 
-**Website:** https://afek-sulimani.github.io/
+**Website:** https://afek-sol.github.io/
 
-**Repository:** https://github.com/Afek-Sulimani/afek-sulimani.github.io
+**Repository:** https://github.com/Afek-Sol/afek-sol.github.io
 
-The verified account and website addresses remain in use until an account-owner username migration is completed. The public display name is Afek Sol. Do not change deployment URLs in anticipation of an uncompleted migration.
+The existing GitHub account was renamed to Afek-Sol and this repository to afek-sol.github.io. The account, repository history, and project visibility were preserved. LinkedIn retains its independently verified address.
 
 ## Development and validation
 
@@ -61,4 +61,4 @@ Dark is the HTML/CSS default even with scripts disabled, blocked storage, or an 
 
 The existing GitHub Actions workflow checks TypeScript, ESLint, the production build, internal links, content/publication boundaries, and Playwright with axe before deploying. GitHub Pages must use **GitHub Actions** as its source. Push reviewed changes to `main` and verify the completed workflow plus the real public site.
 
-Hosting has no backend, database, paid API, or recurring application service. The site remains available when the developer’s computer is off. See `docs/MIGRATION.md` for the account-owner migration checklist, `DESIGN.md` for visual decisions, and `ASSETS.md` for provenance.
+Hosting has no backend, database, paid API, or recurring application service. The site remains available when the developer’s computer is off. See `docs/MIGRATION.md` for the completed migration record and external-link follow-up, `DESIGN.md` for visual decisions, and `ASSETS.md` for provenance.

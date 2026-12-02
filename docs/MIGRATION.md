@@ -1,25 +1,13 @@
-# GitHub username migration
+# Completed GitHub username migration
 
-The account remains `Afek-Sulimani`, with the correct display name Afek Sol. A public lookup did not find `Afek-Sol`; only the authenticated username-change screen can confirm availability. Do not create a second account.
+The existing account (ID 73389421) was renamed from `Afek-Sulimani` to `Afek-Sol` through GitHub’s official authenticated account settings. The display name is Afek Sol. No new account was created.
 
-## Current limitation
+The existing portfolio repository was renamed to `afek-sol.github.io`, preserving its history and GitHub Actions deployment. The canonical website is https://afek-sol.github.io/ and the public profile is https://github.com/Afek-Sol.
 
-The available browser opens the official account settings URL at a sign-in screen. The authenticated CLI can manage the portfolio repository and Pages, but it does not expose an official account-username rename operation. Account-wide GitHub App integrations could not be fully enumerated with the current credential. Complete the owner-authenticated step before changing this repository’s working origin.
+Profile, repository and project links derive from `src/data/profile.ts`. The LinkedIn URL and email remain unchanged because they are independently verified. Resume PDFs were regenerated with the new GitHub profile link; the old CV download filenames still serve the updated contents. Robots, sitemap, canonical and Open Graph URLs derive from the current origin.
 
-## Review before changing the account
+Relevant local GitHub remotes using the old account owner were updated without changing working files or historical commit authors. Repository visibility was preserved. Future portfolio commits use the new account’s ID-based noreply address; existing authorship was not rewritten.
 
-GitHub documents that repository references usually redirect, but old profile URLs do not. Repository redirects can be overridden if someone claims the old username and matching repository name. GitHub Pages must not be assumed to redirect. Review app integrations, deploy keys, webhooks, external deployments, CODEOWNERS, gists, local remotes, and commit-email attribution. Do not change existing repository visibility or historical authorship.
-
-## Account-owner steps
-
-1. Sign in at https://github.com/settings/admin with the existing account.
-2. Choose **Change username**, enter `Afek-Sol`, and let GitHub validate availability. Review the displayed warnings before confirming. If unavailable, stop and choose no alternative without the owner’s preference.
-3. After the account rename succeeds, rename the existing portfolio repository to `afek-sol.github.io`. Keep its history and GitHub Actions Pages configuration.
-4. Update the verified GitHub/profile/repository/origin fields in `src/data/profile.ts`; update verified project destinations if necessary. Keep the existing LinkedIn URL and email unless independently changed.
-5. Update this checkout’s remote to the new verified repository URL. Inspect other affected local remotes individually; avoid unrelated repositories.
-6. Regenerate the social image and resume compatibility files, build, check links/content, run Playwright, and deploy. Robots, sitemap, canonical and Open Graph URLs derive from the centralized origin.
-7. Verify the new profile, website, all routes, public project links, downloads, and contact destinations without authentication. Update external links such as LinkedIn manually. Check commit-email attribution for future commits without rewriting old authors.
-
-Until these steps succeed, keep serving the working website at https://afek-sulimani.github.io/ under the correct personal display name.
+GitHub does not promise redirects for old profile or Pages URLs. Use the new profile and website when sharing. Existing repository redirects may stop if the old username and matching repository names are claimed by another account. Review external references such as LinkedIn, bookmarks, installed integrations, and any external services not inspectable through the current credentials.
 
 Official references: [Username changes](https://docs.github.com/en/account-and-profile/concepts/username-changes) and [Changing your username](https://docs.github.com/en/account-and-profile/how-tos/account-management/changing-your-username).
